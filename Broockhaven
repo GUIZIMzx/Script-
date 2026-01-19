@@ -1,0 +1,44 @@
+local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/realgengar/scripts/refs/heads/main/Gui%20Version.Lua"))()
+
+local window = lib:CreateWindow("Brookhaven Hack")
+
+local tab = window:CreateTab("Main")
+
+local toggle = tab:CreateToggle("Invencibilidade", false, function(state)
+    if state then
+        game.Players.LocalPlayer.Character.Humanoid.Health = 999999
+    else
+        game.Players.LocalPlayer.Character.Humanoid.Health = 100
+    end
+end)
+
+local toggle2 = tab:CreateToggle("Pulo Infinito", false, function(state)
+    if state then
+        game.Players.LocalPlayer.Character.Humanoid:ChangeState("Jumping")
+    else
+        game.Players.LocalPlayer.Character.Humanoid:ChangeState("Standing")
+    end
+end)
+
+local toggle3 = tab:CreateToggle("Velocidade", false, function(state)
+    if state then
+        game.Players.LocalPlayer.Character.Humanoid.MoveDirection = Vector3.new(0, 0, 1)
+    else
+        game.Players.LocalPlayer.Character.Humanoid.MoveDirection = Vector3.new(0, 0, 0)
+    end
+end)
+
+local toggle4 = tab:CreateToggle("Teletransporte", false, function(state)
+    if state then
+        game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 0, 0)
+    end
+end)
+
+local button = tab:CreateButton("Teleportar para Centro", function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0, 0, 0)
+end)
+
+local button2 = tab:CreateButton("Teleportar para Posição", function()
+    local pos = game.Players.LocalPlayer.Character.HumanoidRootPart.Position
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(pos)
+end)
